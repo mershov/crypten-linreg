@@ -1,7 +1,7 @@
 services:
   worker1:
     build: .
-    command: python -m worker call tasks.mpc:mul
+    command: python -m worker call tasks.mpc:linreg
     environment:
       # communicator
       - RENDEZVOUS=env://
@@ -21,7 +21,7 @@ services:
       - ./data/worker1:/data/linreg
   worker2:
     build: .
-    command: python -m worker call tasks.mpc:mul
+    command: python -m worker call tasks.mpc:linreg
     environment:
       # communicator
       - RENDEZVOUS=env://
@@ -54,4 +54,4 @@ services:
       - CRYPTEN_PROVIDER_NAME=TTP
       - PRECISION=16
       # logging
-      - LOGLEVEL=ERROR
+      - LOGLEVEL=INFO

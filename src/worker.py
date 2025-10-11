@@ -7,7 +7,6 @@ from importlib import import_module
 from config import config
 from tasks import REGISTRY
 
-
 logging.basicConfig(
     level=config.LOGLEVEL,
     stream=sys.stdout,
